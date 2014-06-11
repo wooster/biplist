@@ -366,7 +366,7 @@ class PlistReader(object):
     
     def getSizedInteger(self, data, bytes):
         result = 0
-        # 1, 2, and 4 byte integers are unsigned
+        # 1, 2, 4, and 8 byte integers are unsigned
         if bytes == 1:
             result = unpack('>B', data)[0]
         elif bytes == 2:
@@ -374,9 +374,12 @@ class PlistReader(object):
         elif bytes == 4:
             result = unpack('>L', data)[0]
         elif bytes == 8:
-            result = unpack('>q', data)[0]
+            result = unpack('>Q', data)[0]
         else:
-            raise InvalidPlistException("Encountered integer longer than 8 bytes.")
+            # Handle odd-sized or integers larger than 8 bytes
+            result = 0
+            for byte in data:
+                result = (result << 8) | unpack('>B', byte)[0]
         return result
 
 class HashableWrapper(object):
