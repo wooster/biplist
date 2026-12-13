@@ -21,6 +21,16 @@ def trailerToString(trailer):
     return pack('!xxxxxxBBQQQ', *trailer)
 
 class TestInvalidPlistFile(unittest.TestCase):
+    def testInvalidAsciiString(self):
+        data = writePlistToString({'key': 'hello'})
+        corrupt = data.replace(b'hello', b'\xe2ello')
+        self.assertRaises(InvalidPlistException, readPlistFromString, corrupt)
+
+    def testInvalidUnicodeString(self):
+        data = writePlistToString(u'\u2603')
+        corrupt = data.replace(b'\x26\x03', b'\xd8\x00')
+        self.assertRaises(InvalidPlistException, readPlistFromString, corrupt)
+
     def setUp(self):
         pass
     def testEmptyFile(self):
