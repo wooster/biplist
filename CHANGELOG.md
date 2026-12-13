@@ -1,3 +1,8 @@
+Unreleased
+----------
+
+Reading a binary plist with malformed ASCII or UTF-16 strings now raises `InvalidPlistException`.
+
 2017-12-03 wooster v1.0.3
 -------------------------
 

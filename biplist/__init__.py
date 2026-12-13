@@ -296,7 +296,7 @@ class PlistReader(object):
                 offset_i += 1
             self.setCurrentOffsetToObjectNumber(self.trailer.topLevelObjectNumber)
             result = self.readObject()
-        except TypeError as e:
+        except (TypeError, UnicodeDecodeError) as e:
             raise InvalidPlistException(e)
         return result
     
